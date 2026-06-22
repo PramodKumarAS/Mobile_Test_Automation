@@ -16,7 +16,8 @@ test-output/
 # Logs
 logs/
 *.log
-
+log
+.err
 # OS files
 .DS_Store
 Thumbs.db

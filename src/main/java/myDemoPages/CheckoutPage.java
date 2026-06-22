@@ -56,7 +56,9 @@ public class CheckoutPage extends BasePage {
 	
 	public HashMap<String,String> getShippingAddress(){
 		
-		WebElement ele =_driver.findElement(By.xpath("//android.view.ViewGroup[@content-desc=\"checkout delivery address\"]"));
+		WebElement ele =
+				wait.until(ExpectedConditions.visibilityOfElementLocated(
+						By.xpath("//android.view.ViewGroup[@content-desc=\"checkout delivery address\"]")));		
 
 		HashMap<String,String> map = new HashMap<>();
 		
@@ -70,7 +72,11 @@ public class CheckoutPage extends BasePage {
 	
 	public HashMap<String,String> getPaymentMethodDetails(){
 		
-		WebElement ele =_driver.findElement(By.xpath("//android.view.ViewGroup[@content-desc=\"checkout payment info\"]"));
+		WebElement ele =
+				wait.until(ExpectedConditions.visibilityOfElementLocated(
+						By.xpath("//android.view.ViewGroup[@content-desc='checkout payment info']")));		
+
+		getShippingfees();
 		
 		HashMap<String,String> map = new HashMap<>();
 		
@@ -82,7 +88,8 @@ public class CheckoutPage extends BasePage {
 	}
 	
 	public String getShippingfees() {
-		By ele= By.xpath("//android.view.ViewGroup[@content-desc=\"checkout delivery details\"]//android.widget.TextView[contains(@text,'$')]");
+		By ele= By.xpath
+				("//android.view.ViewGroup[@content-desc=\"checkout delivery details\"]//android.widget.TextView[contains(@text,'$')]");
 		return scrollToElement(ele).getText();
 	}
 	
@@ -95,7 +102,11 @@ public class CheckoutPage extends BasePage {
 	}
 	
 	public boolean isCheckoutCompleted() {
-		return _driver.findElement(By.xpath("//android.widget.TextView[@text=\"Checkout Complete\"]")).isDisplayed();
-	}
-	
+		
+		WebElement ele =
+				wait.until(ExpectedConditions.visibilityOfElementLocated(
+						By.xpath("//android.widget.TextView[@text=\"Checkout Complete\"]")));		
+
+		return ele.isDisplayed();
+	}	
 }

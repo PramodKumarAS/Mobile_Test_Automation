@@ -1,0 +1,12 @@
+<suite name="BrowserStack SDK Suite" parallel="false" thread-count="3">
+
+    <parameter name="typeOfRun" value="browserstack"/>
+
+    <test name="MyDemo">
+        <classes>
+            <class name="tests_MyDemo.UserLogin_Tests"/>
+            <class name="tests_MyDemo.PlaceOrder_Tests"/>
+            <class name="tests_MyDemo.WebView_Tests"/>
+        </classes>
+    </test>
+</suite>

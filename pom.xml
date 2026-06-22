@@ -8,11 +8,6 @@
   <version>0.0.1-SNAPSHOT</version>
 
   <name>appium-framework</name>
-
-  <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>17</maven.compiler.release>
-  </properties>
   
   <dependencies>
   
@@ -55,6 +50,62 @@
 	    <scope>compile</scope>
 	</dependency>
 
+  <dependency>
+    <groupId>com.browserstack</groupId>
+    <artifactId>browserstack-java-sdk</artifactId>
+	<version>1.31.0</version>
+  </dependency>
+
   </dependencies>
 
+  <build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.5.2</version>
+
+            <configuration>
+                <suiteXmlFiles>
+                    <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
+                </suiteXmlFiles>
+            </configuration>
+        </plugin>
+    </plugins>
+  </build>
+  
+<profiles>
+ 
+    <profile>
+        <id>local</id>
+
+        <properties>
+            <suiteXmlFile>testng-local.xml</suiteXmlFile>
+        </properties>
+    </profile>
+
+    <profile>
+        <id>browserstack</id>
+
+        <properties>
+            <suiteXmlFile>testng-browserstack.xml</suiteXmlFile>
+        </properties>
+
+        <build>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+
+                    <configuration>
+                        <argLine>
+                            -javaagent:${settings.localRepository}/com/browserstack/browserstack-java-sdk/1.31.0/browserstack-java-sdk-1.31.0.jar
+                        </argLine>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </build>
+    </profile>
+
+</profiles>
 </project>

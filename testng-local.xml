@@ -1,0 +1,12 @@
+<suite name="Local Suite" parallel="false" thread-count="3">
+
+    <parameter name="typeOfRun" value="local"/>
+
+    <test name="MyDemo">
+        <classes>
+            <class name="tests_MyDemo.UserLogin_Tests"/>
+			<class name="tests_MyDemo.PlaceOrder_Tests"/>
+            <class name="tests_MyDemo.WebView_Tests"/>
+		</classes>
+    </test>
+</suite>

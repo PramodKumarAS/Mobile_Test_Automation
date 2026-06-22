@@ -23,7 +23,9 @@ public class HomePage extends BasePage{
 	 private By btn_webView = By.xpath("//android.view.ViewGroup[@content-desc='menu item webview']");
 	 
 	 public boolean isProductScreenVisible() {
-		 return _driver.findElement(ele_productScreen).isDisplayed();
+		 
+		 WebElement ele = wait.until(ExpectedConditions.visibilityOfElementLocated(ele_productScreen));
+		 return ele.isDisplayed();
 	 }
 	 
 	 public void openLoginPage() {

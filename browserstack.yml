@@ -1,0 +1,22 @@
+userName: ${BROWSERSTACK_USERNAME}
+accessKey: ${BROWSERSTACK_ACCESS_KEY}
+framework: testng
+app: bs://0d755ab05238756edff69bf5d10be17d80526662
+platforms:
+  - platformName: android
+    deviceName: Samsung Galaxy S22 Ultra
+    platformVersion: '12.0'
+ 
+  - platformName: android
+    deviceName: Google Pixel 8 Pro
+    platformVersion: '14.0'
+
+buildName: bstack-demo
+projectName: BrowserStack MyDemoApp
+CUSTOM_TAG_1: "Run1"
+debug: true
+networkLogs: true
+browserstackLocal: true
+selfHeal: true
+aiAuthoring: true
+parallelsPerPlatform: 2
